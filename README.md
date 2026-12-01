@@ -1,3 +1,19 @@
+<p align="center">
+  <img src="docs/brand/coineasy-logo-oct.svg" alt="CoinEasy" width="280">
+</p>
+
+# EasyGo · 이지고
+
+**한국어** · **English**
+
+코인이지 EasyGo 모바일 앱입니다. Privy 인증, 소셜 피드, Web3 교육, 서버 기반 Orange 원장을 포함합니다. 앱스토어·플레이 스토어 공식 URL은 [확인 필요]입니다.
+
+CoinEasy EasyGo mobile app: Privy authentication, a social feed, Web3 education, and the server-backed Orange reward ledger. Official App Store / Play Store URLs are [확인 필요].
+
+[웹사이트](https://www.coineasy.xyz/) · [인사이트](https://insights.coineasy.xyz/) · [배우기](https://learn.coineasy.xyz/) · [X](https://x.com/Coiniseasy) · [텔레그램](https://t.me/coiniseasy) · [YouTube](https://www.youtube.com/@CoinEasy)
+
+---
+
 # EasyGo mobile app
 
 EasyGo is the CoinEasy social onboarding app: Privy authentication, an EasyGo
