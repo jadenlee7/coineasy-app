@@ -90,7 +90,7 @@ export function useSocialProfile(userId) {
   }, [refresh]);
 
   // Deprecated: other users' profiles cannot be edited via this hook.
-  // Kept as a no-op for callsite compatibility during the Orbis -> EasyGo
+  // Kept as a no-op for callsite compatibility during the legacy social
   // migration. Use useEasyChainProfile.updateMe for self-profile edits.
   const update = useCallback(async (_payload) => {
     if (__DEV__) {

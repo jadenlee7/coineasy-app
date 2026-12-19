@@ -34,6 +34,8 @@ import { socialRouter } from './routes/social.js';
 import { legalRouter } from './routes/legal.js';
 import { supportRouter } from './routes/support.js';
 import { moderationRouter } from './routes/moderation.js';
+import { farmRouter } from './routes/farm.js';
+import { inkRouter } from './routes/ink.js';
 import { createLegacySocialGate } from './middleware/legacy-social.js';
 import { socialReadCachePolicy } from './middleware/social-read-cache.js';
 import { SocialViewerAuthorizationError } from './lib/social-viewer-policy.js';
@@ -197,6 +199,8 @@ export function createApp({
   app.use('/identity', identityRouter);
   app.use('/segments', segmentsRouter);
   app.use('/quests', questsRouter);
+  app.use('/farm', farmRouter);
+  app.use('/ink', inkRouter);
   app.use('/admin', adminRouter);
   app.use('/moderation', moderationRouter);
   app.use('/', followsRouter);

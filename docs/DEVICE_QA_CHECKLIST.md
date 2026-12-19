@@ -703,7 +703,7 @@ wallet private key, or login code.
       `8a9fa865f07fa69985a35313ce5fd2c62b6a2cf68ceb76419e16071629c7b584`.
       It reports `2.0.3 (106)`, bundle identifier
       `com.coineasy.coineasysocial`, an arm64 embedded signature, Team ID
-      `A9G84S4PWJ`, and sealed resources.
+      the CoinEasy Apple Developer team, and sealed resources.
 - [x] On 2026-08-13, the owner installed Build 106 on the physical iPhone 16
       Pro Max and confirmed the requested Apple sign-in/profile regression now
       works: the false `Wallet mismatch` is absent and the own profile reports
@@ -764,7 +764,7 @@ wallet private key, or login code.
       `f0b84e971469bcc2d5757b9ad8660068c193b1368f58de1a4ad513c67da9eb41`.
       The archive reports EasyGo `2.0.3 (108)`, bundle identifier
       `com.coineasy.coineasysocial`, URL scheme `coineasyapp`, an arm64
-      embedded signature with Team ID `A9G84S4PWJ`, sealed resources, and
+      embedded signature with the CoinEasy Apple Developer team, sealed resources, and
       `TFInternalTestingOnly=true`.
 - [x] Build 108 mobile tests passed 168/168 and the EAS Preview staging
       preflight passed with zero failures and only the existing Privy native

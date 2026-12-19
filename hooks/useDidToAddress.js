@@ -1,7 +1,7 @@
 /**
  * Turns a CAIP-10 did:pkh into the address + chain shape consumed by the
  * legacy UI. Keeping this tiny parser local removes the final direct import
- * from the discontinued Orbis SDK.
+ * from the discontinued legacy social SDK.
  */
 export default function useDidToAddress(did) {
   if (!did || typeof did !== 'string') {

@@ -543,6 +543,35 @@ export const api = {
     ),
   },
 
+  farm: {
+    get: ({ signal, expectedAuthUserId } = {}) => request('GET', '/farm', {
+      signal,
+      boundAuth: true,
+      expectedAuthUserId,
+    }),
+    save: (farm, { signal, expectedAuthUserId } = {}) => request('PUT', '/farm', {
+      body: { farm },
+      signal,
+      boundAuth: true,
+      expectedAuthUserId,
+    }),
+  },
+  ink: {
+    status: ({ signal } = {}) => request('GET', '/ink/status', { signal }),
+    checkIn: ({ dateKey, signal, expectedAuthUserId } = {}) => request('POST', '/ink/check-in', {
+      body: { dateKey },
+      signal,
+      boundAuth: true,
+      expectedAuthUserId,
+    }),
+    mintBadge: ({ badgeId, signal, expectedAuthUserId } = {}) => request('POST', '/ink/badges', {
+      body: { badgeId },
+      signal,
+      boundAuth: true,
+      expectedAuthUserId,
+    }),
+  },
+
   notifications: {
     // Activity derived from follows, likes, and replies for the current user.
     list: ({ limit = 50, signal, expectedAuthUserId } = {}) =>

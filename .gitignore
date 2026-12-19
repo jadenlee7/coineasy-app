@@ -8,6 +8,8 @@ npm-debug.*
 *.key
 *.mobileprovision
 credentials.json
+credentials/
+.netlify
 *.orig.*
 web-build/
 

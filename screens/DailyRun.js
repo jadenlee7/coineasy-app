@@ -38,6 +38,7 @@ import {
   getDailyRunState,
   hasDailyRunDateChanged,
 } from '../utils/dailyRunProgress.mjs';
+import useKnowledgeFarm from '../hooks/useKnowledgeFarm';
 
 const BRAND = Object.freeze({
   background: '#FFF8F0',
@@ -501,6 +502,7 @@ function DailyRunExperience({ guestMode = false, navigation, onGuestClose }) {
     saveDailyRunProgress,
     status: storageStatus,
   } = useDeviceAccountData();
+  const { completeLesson } = useKnowledgeFarm();
   const { lease, isCurrentLease } = useDeviceAccountOperationLease();
   const [dateKey, setDateKey] = useState(() => dailyRunDateKey());
   const summary = useMemo(
@@ -587,6 +589,7 @@ function DailyRunExperience({ guestMode = false, navigation, onGuestClose }) {
         Alert.alert('진행을 저장하지 못했어요', '계정이나 저장소 상태를 확인한 뒤 다시 시도해 주세요.');
         return;
       }
+      await completeLesson(lesson.id);
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
       setStageIndex(STAGES.length - 1);
     } finally {
@@ -601,6 +604,7 @@ function DailyRunExperience({ guestMode = false, navigation, onGuestClose }) {
     lease,
     lesson?.id,
     refreshCalendarDate,
+    completeLesson,
     saveDailyRunProgress,
     saving,
   ]);

@@ -29,7 +29,7 @@ import { DailyRunGuestSample } from './DailyRun';
 
 const BRAND = {
   background: '#FFF8F0',
-  orange: '#FF6813',
+  orange: '#FF6A00',
   sheet: '#FFFEFC',
 };
 
@@ -106,7 +106,7 @@ export default function Login() {
     <SafeAreaView edges={['top']} style={styles.screen}>
       <View style={[styles.hero, compact && styles.heroCompact]}>
         <View style={styles.brandRow}>
-          <Text style={styles.brandName}>EasyGo</Text>
+          <Text style={styles.brandName}>CoinEasy</Text>
           <LogoArrow height={30} style={styles.logoArrow} width={33} />
         </View>
 

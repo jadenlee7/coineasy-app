@@ -23,6 +23,7 @@ const EMPTY_DATA = Object.freeze({
   blockedAccounts: Object.freeze([]),
   courseProgress: Object.freeze([]),
   dailyRunProgress: null,
+  knowledgeFarmState: null,
   expoPushToken: null,
   hiddenPosts: Object.freeze([]),
   mutedAccounts: Object.freeze([]),
@@ -65,6 +66,7 @@ function hydratedData(values) {
     blockedAccounts: Object.freeze(parsedList(values[DEVICE_ACCOUNT_DATA_SLOT.blockedAccounts])),
     courseProgress: Object.freeze(parsedList(values[DEVICE_ACCOUNT_DATA_SLOT.courseProgress])),
     dailyRunProgress: parsedObject(values[DEVICE_ACCOUNT_DATA_SLOT.dailyRunProgress]),
+    knowledgeFarmState: parsedObject(values[DEVICE_ACCOUNT_DATA_SLOT.knowledgeFarmState]),
     expoPushToken: typeof values[DEVICE_ACCOUNT_DATA_SLOT.expoPushToken] === 'string'
       ? values[DEVICE_ACCOUNT_DATA_SLOT.expoPushToken]
       : null,
@@ -436,6 +438,7 @@ export function DeviceAccountDataProvider({ children }) {
     saveServerBlockSnapshot,
     courseProgress: visibleSnapshot.data.courseProgress,
     dailyRunProgress: visibleSnapshot.data.dailyRunProgress,
+    knowledgeFarmState: visibleSnapshot.data.knowledgeFarmState,
     expoPushToken: visibleSnapshot.data.expoPushToken,
     hiddenPosts: visibleSnapshot.data.hiddenPosts,
     mutedAccounts: visibleSnapshot.data.mutedAccounts,
@@ -478,6 +481,19 @@ export function DeviceAccountDataProvider({ children }) {
         expectedLease: lease,
         slot: DEVICE_ACCOUNT_DATA_SLOT.dailyRunProgress,
         field: 'dailyRunProgress',
+        value: copy,
+        serialized: JSON.stringify(copy),
+      });
+    },
+    saveKnowledgeFarmState: (next) => {
+      if (!next || typeof next !== 'object' || Array.isArray(next)) {
+        return Promise.resolve(false);
+      }
+      const copy = Object.freeze({ ...next });
+      return saveValue({
+        expectedLease: lease,
+        slot: DEVICE_ACCOUNT_DATA_SLOT.knowledgeFarmState,
+        field: 'knowledgeFarmState',
         value: copy,
         serialized: JSON.stringify(copy),
       });

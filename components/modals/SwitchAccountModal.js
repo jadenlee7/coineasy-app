@@ -69,7 +69,7 @@ export default function SwitchAccountModal() {
         </View>
       </View>
       <Text style={{ color: '#64748B', fontSize: 12, lineHeight: 18, marginVertical: 18 }}>
-        Multiple saved Orbis sessions are no longer used. Sign out to authenticate another EasyGo account securely.
+        Sign out to authenticate another CoinEasy account securely.
       </Text>
       <Button color="rounded-gray" title="Use another account" loading={loading} onPress={useAnotherAccount} />
     </View>

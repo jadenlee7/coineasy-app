@@ -1,10 +1,13 @@
-# EasyGo mobile app
+# CoinEasy Knowledge Farm
 
-EasyGo is the CoinEasy social onboarding app: Privy authentication, an EasyGo
-social feed, game-like Web3 education, a display-only Base route-estimate lab,
-and the server-backed Orange reward ledger. The App Store client has no swap
-signing/broadcast path. The mobile client uses Expo / React Native; the API lives in
-[`backend/`](./backend/README.md).
+CoinEasy is a Duolingo-style Web3 University with a living Knowledge Farm
+(`지식 농장`) home. The Expo / React Native client keeps Privy authentication,
+the community feed, and the server-backed Orange ledger, while Phase 1 makes
+learning and farm growth the main loop. Knowledge XP and Seeds stay off-chain,
+non-purchasable, non-transferable, and non-redeemable. The API lives in
+[`backend/`](./backend/README.md). See
+[`docs/KNOWLEDGE_FARM_PHASE1.md`](./docs/KNOWLEDGE_FARM_PHASE1.md) for store
+submission prerequisites.
 
 ## Local setup
 

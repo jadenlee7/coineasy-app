@@ -1,6 +1,6 @@
 // hooks/useFollow.js
 //
-// Replacement for Orbis-based follow/unfollow.
+// Replacement for legacy follow/unfollow.
 // Wired to EasyGo /follows endpoints.
 // See docs/MIGRATION_NOTES.md.
 
