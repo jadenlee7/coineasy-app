@@ -13,18 +13,30 @@ import { LinearGradient } from 'expo-linear-gradient';
 import * as Haptics from 'expo-haptics';
 import Svg, { Circle, Ellipse, Path, Rect } from 'react-native-svg';
 
+import BrandMark from '../components/knowledgeFarm/BrandMark';
+import FarmImage from '../components/knowledgeFarm/FarmImage';
+import HarvestCelebration from '../components/knowledgeFarm/HarvestCelebration';
+import HeartRow from '../components/knowledgeFarm/HeartRow';
+import QuestCard from '../components/knowledgeFarm/QuestCard';
 import useKnowledgeFarm from '../hooks/useKnowledgeFarm';
 import { COINEASY_BRAND, KNOWLEDGE_REWARD_POLICY } from '../utils/coineasyBrand.mjs';
+import { listQuests } from '../utils/knowledgeQuests.mjs';
 import {
   BUILDING_CATALOG,
   CROP_CATALOG,
   farmNeedsLearning,
   nextBuildingForFarm,
 } from '../utils/knowledgeFarm.mjs';
+import {
+  KNOWLEDGE_FARM_ASSETS,
+  buildingAsset,
+  cropStageAsset,
+  streakFlameAsset,
+} from '../utils/knowledgeFarmAssets';
 import { nextUniversityLesson } from '../utils/universityPath.mjs';
 import { describeInkGaslessStatus } from '../utils/inkGasless.mjs';
 
-const STAGE_LABEL = ['씨앗', '새싹', '성장', '수확'];
+const STAGE_LABEL = ['씨앗', '새싹', '꽃', '수확'];
 
 function cropMeta(cropId) {
   return CROP_CATALOG.find((crop) => crop.id === cropId) || CROP_CATALOG[0];
@@ -34,10 +46,10 @@ function buildingMeta(buildingId) {
   return BUILDING_CATALOG.find((building) => building.id === buildingId) || BUILDING_CATALOG[0];
 }
 
-function HudPill({ label, value, emoji }) {
+function HudPill({ label, value, source }) {
   return (
     <View style={styles.hudPill}>
-      <Text style={styles.hudEmoji}>{emoji}</Text>
+      <FarmImage size={28} source={source} />
       <View>
         <Text style={styles.hudLabel}>{label}</Text>
         <Text style={styles.hudValue}>{value}</Text>
@@ -62,21 +74,27 @@ function FarmIsland() {
 function Mascot({ bounce }) {
   return (
     <Animated.View style={[styles.mascot, { transform: [{ translateY: bounce }] }]}>
-      <Text style={styles.mascotFace}>🍊</Text>
+      <FarmImage size={64} source={KNOWLEDGE_FARM_ASSETS.crop_stage_4_harvest_orange} />
       <Text style={styles.mascotName}>코인이</Text>
     </Animated.View>
   );
 }
 
 export default function KnowledgeFarmHome({ navigation }) {
-  const { farm, syncState, plant, build, harvest } = useKnowledgeFarm();
+  const { farm, syncState, plant, build, harvest, checkIn, claimQuest } = useKnowledgeFarm();
   const [prompt, setPrompt] = useState(null);
+  const [celebration, setCelebration] = useState(false);
+  const quests = useMemo(() => listQuests(farm).slice(0, 3), [farm]);
   const bounce = useRef(new Animated.Value(0)).current;
   const nextLesson = useMemo(
     () => nextUniversityLesson(farm.completedLessonIds),
     [farm.completedLessonIds],
   );
   const ink = describeInkGaslessStatus();
+
+  useEffect(() => {
+    checkIn();
+  }, []);
 
   useEffect(() => {
     const loop = Animated.loop(
@@ -101,7 +119,8 @@ export default function KnowledgeFarmHome({ navigation }) {
   async function onPlotPress(plot) {
     Haptics.selectionAsync();
     if (plot.kind === 'crop' && plot.stage >= 3) {
-      await harvest(plot.id);
+      const result = await harvest(plot.id);
+      if (result?.ok) setCelebration(true);
       return;
     }
     if (plot.kind !== 'empty') return;
@@ -156,14 +175,17 @@ export default function KnowledgeFarmHome({ navigation }) {
   return (
     <SafeAreaView edges={['top']} style={styles.screen}>
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
-        <Text style={styles.kicker}>COINEASY · {COINEASY_BRAND.farmNameEn.toUpperCase()}</Text>
+        <BrandMark />
         <Text style={styles.title}>{COINEASY_BRAND.farmName}</Text>
-        <Text style={styles.subtitle}>배우고, 심고, 다시 배우는 살아 있는 마을</Text>
+        <Text style={styles.subtitle}>오늘 할 일을 끝내고, 바로 심어 보세요.</Text>
 
         <View style={styles.hudRow}>
-          <HudPill emoji="🔥" label="Daily Streak" value={`${farm.streak}일`} />
-          <HudPill emoji="⭐" label="Knowledge XP" value={String(farm.xp)} />
-          <HudPill emoji="🌰" label="Seeds" value={String(farm.seeds)} />
+          <HudPill label="Daily Streak" source={streakFlameAsset(farm.streak)} value={`${farm.streak}일`} />
+          <HudPill label="Knowledge XP" source={KNOWLEDGE_FARM_ASSETS.league_trophy_gold} value={String(farm.xp)} />
+          <HudPill label="Seeds" source={KNOWLEDGE_FARM_ASSETS.crop_stage_1_seed} value={String(farm.seeds)} />
+        </View>
+        <View style={styles.heartHud}>
+          <HeartRow hearts={farm.hearts} />
         </View>
 
         <View style={styles.islandWrap}>
@@ -179,6 +201,11 @@ export default function KnowledgeFarmHome({ navigation }) {
                 : plot.kind === 'building'
                   ? building.name
                   : `${crop.name} · ${STAGE_LABEL[plot.stage]}`;
+              const source = plot.kind === 'building'
+                ? buildingAsset(plot.buildingId)
+                : plot.kind === 'crop'
+                  ? cropStageAsset(plot.stage)
+                  : KNOWLEDGE_FARM_ASSETS.crop_stage_1_seed;
               return (
                 <TouchableOpacity
                   accessibilityLabel={label}
@@ -188,9 +215,11 @@ export default function KnowledgeFarmHome({ navigation }) {
                   onPress={() => onPlotPress(plot)}
                   style={styles.plot}
                 >
-                  <Text style={styles.plotEmoji}>
-                    {plot.kind === 'empty' ? '＋' : plot.kind === 'building' ? building.emoji : crop.emoji}
-                  </Text>
+                  <FarmImage
+                    size={plot.kind === 'empty' ? 36 : 52}
+                    source={source}
+                    style={plot.kind === 'empty' ? styles.emptyPlotImage : null}
+                  />
                   <Text numberOfLines={1} style={styles.plotLabel}>{label}</Text>
                 </TouchableOpacity>
               );
@@ -200,36 +229,64 @@ export default function KnowledgeFarmHome({ navigation }) {
 
         <View style={styles.actionRow}>
           <TouchableOpacity onPress={onPlantMore} style={styles.primaryButton}>
-            <Text style={styles.primaryButtonText}>Plant / Build More</Text>
+            <Text style={styles.primaryButtonText}>심거나 더 짓기</Text>
           </TouchableOpacity>
           <TouchableOpacity onPress={onBuildMore} style={styles.secondaryButton}>
             <Text style={styles.secondaryButtonText}>건물 짓기</Text>
           </TouchableOpacity>
         </View>
 
+        <View style={styles.questHeader}>
+          <Text style={styles.questTitle}>오늘의 퀘스트</Text>
+          <TouchableOpacity onPress={() => navigation.navigate('KnowledgeQuests')}>
+            <Text style={styles.questLink}>모두 보기</Text>
+          </TouchableOpacity>
+        </View>
+        {quests.map((quest) => (
+          <QuestCard
+            key={quest.id}
+            onClaim={async (item) => {
+              const result = await claimQuest(item.id);
+              if (result?.celebration) setCelebration(true);
+            }}
+            quest={quest}
+          />
+        ))}
+
         <TouchableOpacity
           onPress={() => navigation.navigate('UniversityPath')}
           style={styles.learnCard}
         >
-          <Text style={styles.learnKicker}>WEB3 UNIVERSITY</Text>
-          <Text style={styles.learnTitle}>
-            {nextLesson ? `Day ${nextLesson.day} · ${nextLesson.title}` : '오늘의 학습 길을 모두 걸었어요'}
-          </Text>
-          <Text style={styles.learnBody}>
-            하트 {farm.hearts}/5 · 퀴즈를 마치면 XP와 Seeds가 농장으로 돌아옵니다.
-          </Text>
+          <View style={styles.learnRow}>
+            <FarmImage size={54} source={KNOWLEDGE_FARM_ASSETS.node_active} />
+            <View style={styles.learnCopy}>
+              <Text style={styles.learnKicker}>WEB3 UNIVERSITY</Text>
+              <Text style={styles.learnTitle}>
+                {nextLesson ? `Day ${nextLesson.day} · ${nextLesson.title}` : '오늘의 학습 길을 모두 걸었어요'}
+              </Text>
+              <Text style={styles.learnBody}>
+                퀴즈를 마치면 XP와 Seeds가 농장으로 돌아옵니다.
+              </Text>
+            </View>
+          </View>
         </TouchableOpacity>
 
-        <Text style={styles.policy}>{KNOWLEDGE_REWARD_POLICY.summary}</Text>
         <Text style={styles.sync}>
           {syncState === 'synced' ? '농장이 저장되었어요' : '오프라인에서도 농장이 바로 동작해요'}
           {ink.enabled ? ' · Ink 체크인 준비됨' : ''}
         </Text>
+        <Text style={styles.policy}>{KNOWLEDGE_REWARD_POLICY.summary}</Text>
       </ScrollView>
 
       <Modal animationType="fade" transparent visible={Boolean(prompt)}>
         <View style={styles.modalBackdrop}>
           <View style={styles.modalCard}>
+            <FarmImage
+              size={72}
+              source={prompt?.action === 'build'
+                ? KNOWLEDGE_FARM_ASSETS.building_library
+                : KNOWLEDGE_FARM_ASSETS.crop_stage_1_seed}
+            />
             <Text style={styles.modalTitle}>{prompt?.title}</Text>
             <Text style={styles.modalBody}>{prompt?.body}</Text>
             {prompt?.action === 'info' ? (
@@ -249,16 +306,31 @@ export default function KnowledgeFarmHome({ navigation }) {
           </View>
         </View>
       </Modal>
+
+      <Modal animationType="fade" transparent visible={celebration}>
+        <View style={styles.modalBackdrop}>
+          <View style={styles.modalCard}>
+            <HarvestCelebration size={210} />
+            <Text style={styles.modalTitle}>수확 축하해요</Text>
+            <Text style={styles.modalBody}>오렌지 나무가 자랐어요. Seeds 하나를 다시 심을 수 있어요.</Text>
+            <TouchableOpacity onPress={() => setCelebration(false)} style={styles.primaryButton}>
+              <Text style={styles.primaryButtonText}>농장으로 돌아가기</Text>
+            </TouchableOpacity>
+          </View>
+        </View>
+      </Modal>
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
   screen: { backgroundColor: COINEASY_BRAND.cream, flex: 1 },
-  content: { paddingBottom: 36, paddingHorizontal: 18 },
-  kicker: { color: COINEASY_BRAND.primary, fontFamily: 'GmarketBold', fontSize: 11, letterSpacing: 1, marginTop: 8 },
-  title: { color: COINEASY_BRAND.ink, fontFamily: 'GmarketBold', fontSize: 32, marginTop: 4 },
+  content: { paddingBottom: 36, paddingHorizontal: 18, paddingTop: 8 },
+  title: { color: COINEASY_BRAND.ink, fontFamily: 'GmarketBold', fontSize: 32, marginTop: 12 },
   subtitle: { color: COINEASY_BRAND.muted, fontFamily: 'GmarketMedium', fontSize: 13, marginTop: 4 },
+  questHeader: { alignItems: 'center', flexDirection: 'row', justifyContent: 'space-between', marginBottom: 10, marginTop: 18 },
+  questTitle: { color: COINEASY_BRAND.ink, fontFamily: 'GmarketBold', fontSize: 18 },
+  questLink: { color: COINEASY_BRAND.muted, fontFamily: 'GmarketBold', fontSize: 13 },
   hudRow: { flexDirection: 'row', gap: 8, marginTop: 16 },
   hudPill: {
     alignItems: 'center',
@@ -272,16 +344,23 @@ const styles = StyleSheet.create({
     paddingHorizontal: 8,
     paddingVertical: 10,
   },
-  hudEmoji: { fontSize: 16 },
   hudLabel: { color: COINEASY_BRAND.muted, fontFamily: 'GmarketMedium', fontSize: 9 },
   hudValue: { color: COINEASY_BRAND.ink, fontFamily: 'GmarketBold', fontSize: 14 },
-  islandWrap: { height: 360, marginTop: 12, overflow: 'hidden', position: 'relative' },
+  heartHud: {
+    alignItems: 'center',
+    backgroundColor: COINEASY_BRAND.surface,
+    borderColor: COINEASY_BRAND.line,
+    borderRadius: 16,
+    borderWidth: 1,
+    marginTop: 8,
+    paddingVertical: 8,
+  },
+  islandWrap: { height: 390, marginTop: 12, overflow: 'hidden', position: 'relative' },
   sky: { ...StyleSheet.absoluteFillObject, borderRadius: 28 },
-  mascot: { alignItems: 'center', left: 18, position: 'absolute', top: 18 },
-  mascotFace: { fontSize: 42 },
+  mascot: { alignItems: 'center', left: 18, position: 'absolute', top: 12 },
   mascotName: { color: COINEASY_BRAND.ink, fontFamily: 'GmarketBold', fontSize: 11 },
   plotGrid: {
-    bottom: 28,
+    bottom: 22,
     flexDirection: 'row',
     flexWrap: 'wrap',
     justifyContent: 'center',
@@ -297,10 +376,10 @@ const styles = StyleSheet.create({
     borderRadius: 16,
     borderWidth: 1,
     marginHorizontal: 5,
-    paddingVertical: 10,
+    paddingVertical: 8,
     width: '29%',
   },
-  plotEmoji: { fontSize: 22 },
+  emptyPlotImage: { opacity: 0.38 },
   plotLabel: { color: COINEASY_BRAND.ink, fontFamily: 'GmarketMedium', fontSize: 10, marginTop: 4 },
   actionRow: { flexDirection: 'row', gap: 10, marginTop: 8 },
   primaryButton: {
@@ -327,7 +406,9 @@ const styles = StyleSheet.create({
     marginTop: 14,
     padding: 16,
   },
-  learnKicker: { color: COINEASY_BRAND.accent, fontFamily: 'GmarketBold', fontSize: 11 },
+  learnRow: { alignItems: 'center', flexDirection: 'row', gap: 12 },
+  learnCopy: { flex: 1 },
+  learnKicker: { color: COINEASY_BRAND.muted, fontFamily: 'GmarketBold', fontSize: 11 },
   learnTitle: { color: COINEASY_BRAND.ink, fontFamily: 'GmarketBold', fontSize: 16, marginTop: 6 },
   learnBody: { color: COINEASY_BRAND.muted, fontFamily: 'GmarketMedium', fontSize: 12, marginTop: 6 },
   policy: { color: COINEASY_BRAND.muted, fontFamily: 'GmarketMedium', fontSize: 11, lineHeight: 16, marginTop: 14 },
@@ -340,12 +421,13 @@ const styles = StyleSheet.create({
     padding: 24,
   },
   modalCard: {
+    alignItems: 'center',
     backgroundColor: COINEASY_BRAND.surface,
     borderRadius: 22,
     gap: 10,
     padding: 20,
     width: '100%',
   },
-  modalTitle: { color: COINEASY_BRAND.ink, fontFamily: 'GmarketBold', fontSize: 18 },
-  modalBody: { color: COINEASY_BRAND.muted, fontFamily: 'GmarketMedium', fontSize: 13, lineHeight: 20 },
+  modalTitle: { color: COINEASY_BRAND.ink, fontFamily: 'GmarketBold', fontSize: 18, textAlign: 'center' },
+  modalBody: { color: COINEASY_BRAND.muted, fontFamily: 'GmarketMedium', fontSize: 13, lineHeight: 20, textAlign: 'center' },
 });

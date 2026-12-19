@@ -1,0 +1,18 @@
+CoinEasy Knowledge Farm ("지식 농장") matte-clay 3D assets
+Rendered with Blender 4.3.2, Cycles on NVIDIA L4 (GCP g2-standard-4, asia-northeast3-a, coiniseasy project gen-lang-client-0522776334).
+Palette: #FF6A00 main, #FF8A1F accent, #FFF8F0 cream. No #F7931A. No baked text.
+
+Lesson-path nodes (512x512 RGBA): node_locked.png, node_active.png, node_done.png, node_chest.png
+Gamification (512x512 RGBA): heart_full.png, heart_empty.png, streak_flame_7d.png, streak_flame_30d.png, league_trophy_gold.png
+Crop growth (640x640 RGBA): crop_stage_1_seed.png, crop_stage_2_sprout.png, crop_stage_3_bloom.png, crop_stage_4_harvest_orange.png
+Buildings (768x768 RGBA): building_library.png, building_greenhouse.png, building_observatory.png, building_market.png
+App icons: app_icon_1024.png (1024x1024 RGB, no alpha, cream clay October symbol on orange clay tile + #FF8A1F disc)
+           adaptive_icon_foreground.png (1024x1024 RGBA, orange clay symbol, content within Android 66dp safe zone)
+Celebration: celebration_harvest.mp4 (720x720, 24fps, 48 frames, 2.0s loop, cream background)
+             celebration_harvest.webp (animated, transparent, 48 frames)
+             celebration_harvest_sprite_8x6.png (8x6 grid of 240px frames, transparent)
+             celebration_frames/f_0001..f_0048.png
+WebP copies of all stills: webp/
+GLB models: glb/node_chest.glb, glb/league_trophy_gold.glb, glb/crop_stage_4_harvest_orange.glb, glb/building_library.glb, glb/building_greenhouse.glb, glb/building_observatory.glb, glb/building_market.glb
+Source scene: knowledge_farm_assets_blender.py (+ coineasy-symbol.svg)
+Contact sheet: contact_sheet.png

@@ -3,8 +3,10 @@ import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-nati
 import { SafeAreaView } from 'react-native-safe-area-context';
 import * as Haptics from 'expo-haptics';
 
+import FarmImage from '../components/knowledgeFarm/FarmImage';
 import { COINEASY_BRAND } from '../utils/coineasyBrand.mjs';
 import { EXPLORE_DESTINATIONS } from '../utils/exploreDestinations.mjs';
+import { EXPLORE_ASSETS, KNOWLEDGE_FARM_ASSETS } from '../utils/knowledgeFarmAssets';
 import { describeInkGaslessStatus } from '../utils/inkGasless.mjs';
 
 export default function ExploreHub({ navigation }) {
@@ -34,7 +36,7 @@ export default function ExploreHub({ navigation }) {
             onPress={() => openDestination(destination)}
             style={styles.card}
           >
-            <Text style={styles.emoji}>{destination.emoji}</Text>
+            <FarmImage size={56} source={EXPLORE_ASSETS[destination.id]} />
             <View style={styles.copy}>
               <Text style={styles.cardTitle}>{destination.title}</Text>
               <Text style={styles.cardSubtitle}>{destination.subtitle}</Text>
@@ -45,12 +47,15 @@ export default function ExploreHub({ navigation }) {
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>앱 안의 다른 공간</Text>
           <TouchableOpacity onPress={() => navigation.navigate('CommunityFeed')} style={styles.inline}>
+            <FarmImage size={36} source={KNOWLEDGE_FARM_ASSETS.building_market} />
             <Text style={styles.inlineText}>커뮤니티 피드</Text>
           </TouchableOpacity>
           <TouchableOpacity onPress={() => navigation.navigate('News')} style={styles.inline}>
+            <FarmImage size={36} source={KNOWLEDGE_FARM_ASSETS.building_observatory} />
             <Text style={styles.inlineText}>뉴스</Text>
           </TouchableOpacity>
           <TouchableOpacity onPress={() => navigation.navigate('OrangeNavigation')} style={styles.inline}>
+            <FarmImage size={36} source={KNOWLEDGE_FARM_ASSETS.league_trophy_gold} />
             <Text style={styles.inlineText}>Orange 기록</Text>
           </TouchableOpacity>
         </View>
@@ -66,7 +71,7 @@ export default function ExploreHub({ navigation }) {
 const styles = StyleSheet.create({
   screen: { backgroundColor: COINEASY_BRAND.cream, flex: 1 },
   content: { padding: 20, paddingBottom: 40 },
-  kicker: { color: COINEASY_BRAND.primary, fontFamily: 'GmarketBold', fontSize: 11 },
+  kicker: { color: COINEASY_BRAND.muted, fontFamily: 'GmarketBold', fontSize: 11 },
   title: { color: COINEASY_BRAND.ink, fontFamily: 'GmarketBold', fontSize: 30, marginTop: 4 },
   subtitle: { color: COINEASY_BRAND.muted, fontFamily: 'GmarketMedium', fontSize: 13, marginBottom: 16, marginTop: 6 },
   card: {
@@ -76,18 +81,21 @@ const styles = StyleSheet.create({
     borderRadius: 18,
     borderWidth: 1,
     flexDirection: 'row',
+    gap: 12,
     marginBottom: 10,
     padding: 14,
   },
-  emoji: { fontSize: 26, marginRight: 12 },
   copy: { flex: 1 },
   cardTitle: { color: COINEASY_BRAND.ink, fontFamily: 'GmarketBold', fontSize: 16 },
   cardSubtitle: { color: COINEASY_BRAND.muted, fontFamily: 'GmarketMedium', fontSize: 12, marginTop: 3 },
   section: { marginTop: 12 },
   sectionTitle: { color: COINEASY_BRAND.ink, fontFamily: 'GmarketBold', fontSize: 15, marginBottom: 8 },
   inline: {
+    alignItems: 'center',
     backgroundColor: COINEASY_BRAND.creamDeep,
     borderRadius: 14,
+    flexDirection: 'row',
+    gap: 10,
     marginBottom: 8,
     paddingHorizontal: 14,
     paddingVertical: 12,

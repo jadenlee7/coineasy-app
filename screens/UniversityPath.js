@@ -3,15 +3,12 @@ import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-nati
 import { SafeAreaView } from 'react-native-safe-area-context';
 import * as Haptics from 'expo-haptics';
 
+import FarmImage from '../components/knowledgeFarm/FarmImage';
+import HeartRow from '../components/knowledgeFarm/HeartRow';
 import useKnowledgeFarm from '../hooks/useKnowledgeFarm';
 import { COINEASY_BRAND } from '../utils/coineasyBrand.mjs';
+import { KNOWLEDGE_FARM_ASSETS, pathNodeAsset, streakFlameAsset } from '../utils/knowledgeFarmAssets';
 import { buildUniversityPath } from '../utils/universityPath.mjs';
-
-function nodeColor(status) {
-  if (status === 'completed') return COINEASY_BRAND.success;
-  if (status === 'active') return COINEASY_BRAND.primary;
-  return '#D9CBBF';
-}
 
 export default function UniversityPath({ navigation }) {
   const { farm, claimChest } = useKnowledgeFarm();
@@ -36,10 +33,19 @@ export default function UniversityPath({ navigation }) {
         <Text style={styles.kicker}>COINEASY WEB3 UNIVERSITY</Text>
         <Text style={styles.title}>학습 길</Text>
         <View style={styles.stats}>
-          <Text style={styles.stat}>🔥 {farm.streak}일</Text>
-          <Text style={styles.stat}>❤️ {farm.hearts}/5</Text>
-          <Text style={styles.stat}>⭐ {farm.xp} XP</Text>
-          <Text style={styles.stat}>🌰 {farm.seeds}</Text>
+          <View style={styles.statChip}>
+            <FarmImage size={28} source={streakFlameAsset(farm.streak)} />
+            <Text style={styles.stat}>{farm.streak}일</Text>
+          </View>
+          <HeartRow hearts={farm.hearts} size={20} />
+          <View style={styles.statChip}>
+            <FarmImage size={28} source={KNOWLEDGE_FARM_ASSETS.league_trophy_gold} />
+            <Text style={styles.stat}>{farm.xp} XP</Text>
+          </View>
+          <View style={styles.statChip}>
+            <FarmImage size={28} source={KNOWLEDGE_FARM_ASSETS.crop_stage_1_seed} />
+            <Text style={styles.stat}>{farm.seeds}</Text>
+          </View>
         </View>
       </View>
       <ScrollView contentContainerStyle={styles.path}>
@@ -52,9 +58,9 @@ export default function UniversityPath({ navigation }) {
               activeOpacity={0.85}
               disabled={node.status === 'locked'}
               onPress={() => onNodePress(node)}
-              style={[styles.node, { backgroundColor: nodeColor(node.status) }]}
+              style={styles.node}
             >
-              <Text style={styles.nodeEmoji}>{node.status === 'locked' ? '🔒' : node.emoji}</Text>
+              <FarmImage size={72} source={pathNodeAsset(node)} />
             </TouchableOpacity>
             <View style={styles.nodeCopy}>
               <Text style={styles.nodeTitle}>{node.title}</Text>
@@ -89,9 +95,10 @@ export default function UniversityPath({ navigation }) {
 const styles = StyleSheet.create({
   screen: { backgroundColor: COINEASY_BRAND.cream, flex: 1 },
   header: { paddingHorizontal: 20, paddingTop: 8 },
-  kicker: { color: COINEASY_BRAND.primary, fontFamily: 'GmarketBold', fontSize: 11 },
+  kicker: { color: COINEASY_BRAND.muted, fontFamily: 'GmarketBold', fontSize: 11 },
   title: { color: COINEASY_BRAND.ink, fontFamily: 'GmarketBold', fontSize: 30, marginTop: 4 },
-  stats: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, marginTop: 10 },
+  stats: { alignItems: 'center', flexDirection: 'row', flexWrap: 'wrap', gap: 10, marginTop: 10 },
+  statChip: { alignItems: 'center', flexDirection: 'row', gap: 4 },
   stat: { color: COINEASY_BRAND.ink, fontFamily: 'GmarketBold', fontSize: 13 },
   path: { paddingBottom: 40, paddingHorizontal: 20, paddingTop: 18 },
   nodeRow: { alignItems: 'center', flexDirection: 'row', marginBottom: 18 },
@@ -106,16 +113,14 @@ const styles = StyleSheet.create({
   },
   node: {
     alignItems: 'center',
-    borderRadius: 32,
-    height: 64,
+    height: 72,
     justifyContent: 'center',
-    width: 64,
+    width: 72,
   },
-  nodeEmoji: { fontSize: 26 },
   nodeCopy: { flex: 1, paddingHorizontal: 14 },
   nodeTitle: { color: COINEASY_BRAND.ink, fontFamily: 'GmarketBold', fontSize: 15 },
   nodeMeta: { color: COINEASY_BRAND.muted, fontFamily: 'GmarketMedium', fontSize: 12, marginTop: 3 },
-  nodeStatus: { color: COINEASY_BRAND.primary, fontFamily: 'GmarketBold', fontSize: 11, marginTop: 3 },
+  nodeStatus: { color: COINEASY_BRAND.muted, fontFamily: 'GmarketBold', fontSize: 11, marginTop: 3 },
   dailyRun: {
     alignItems: 'center',
     backgroundColor: COINEASY_BRAND.primary,

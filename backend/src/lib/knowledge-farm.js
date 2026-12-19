@@ -20,7 +20,12 @@ const CROP_IDS = new Set([
   'quote-tree',
   'guide-orange',
 ]);
-const BUILDING_IDS = new Set(['study-hut', 'seed-well', 'village-hall']);
+const BUILDING_IDS = new Set(['library', 'greenhouse', 'observatory', 'market']);
+const LEGACY_BUILDING_IDS = Object.freeze({
+  'study-hut': 'library',
+  'seed-well': 'greenhouse',
+  'village-hall': 'observatory',
+});
 const CHEST_IDS = new Set(['chest-day-3', 'chest-day-7']);
 
 function clampInt(value, min, max, fallback) {
@@ -69,12 +74,13 @@ function normalizePlot(value, index) {
       plantedAt: typeof value.plantedAt === 'string' ? value.plantedAt : null,
     };
   }
-  if (value.kind === 'building' && BUILDING_IDS.has(value.buildingId)) {
+  const buildingId = LEGACY_BUILDING_IDS[value.buildingId] || value.buildingId;
+  if (value.kind === 'building' && BUILDING_IDS.has(buildingId)) {
     return {
       id: fallback.id,
       kind: 'building',
       cropId: null,
-      buildingId: value.buildingId,
+      buildingId,
       stage: 3,
       plantedAt: typeof value.plantedAt === 'string' ? value.plantedAt : null,
     };

@@ -14,6 +14,7 @@ import {
   mergeFarmStates,
   plantOnPlot,
 } from '../utils/knowledgeFarm.mjs';
+import { claimQuest, recordQuestEvent } from '../utils/knowledgeQuests.mjs';
 
 export default function useKnowledgeFarm() {
   const {
@@ -98,6 +99,8 @@ export default function useKnowledgeFarm() {
     completeLesson: (lessonId) => runAction(completeFarmLesson(farm, lessonId)),
     loseHeart: () => persist(loseFarmHeart(farm)),
     claimChest: (chestId) => runAction(claimFarmChest(farm, chestId)),
+    checkIn: () => persist(recordQuestEvent(farm, 'checkin')),
+    claimQuest: (questId) => runAction(claimQuest(farm, questId)),
     refreshGrowth: () => setNow(new Date()),
   };
 }

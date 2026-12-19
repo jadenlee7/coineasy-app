@@ -6,7 +6,7 @@
     "owner": "coineasy",
     "version": "2.0.3",
     "orientation": "portrait",
-    "icon": "./assets/logo_easygo_1024.png",
+    "icon": "./assets/app_icon_1024.png",
     "userInterfaceStyle": "light",
     "splash": {
       "image": "./assets/splash_easygo.png",
@@ -17,7 +17,7 @@
       "**/*"
     ],
     "ios": {
-      "icon": "./assets/logo_easygo_ios_1024.png",
+      "icon": "./assets/app_icon_1024.png",
       "jsEngine": "jsc",
       "supportsTablet": false,
       "usesAppleSignIn": true,
@@ -33,7 +33,7 @@
     "android": {
       "versionCode": 65,
       "adaptiveIcon": {
-        "foregroundImage": "./assets/logo_easygo_1024.png",
+        "foregroundImage": "./assets/adaptive_icon_foreground.png",
         "backgroundColor": "#FFF8F0"
       },
       "permissions": [
@@ -47,7 +47,7 @@
       "package": "com.coineasy.coineasy"
     },
     "web": {
-      "favicon": "./assets/logo_easygo_1024.png"
+      "favicon": "./assets/app_icon_1024.png"
     },
     "plugins": [
       [

@@ -1,5 +1,6 @@
 import { DAILY_RUN_CURRICULUM } from '../data/dailyRunCurriculum.mjs';
 import { dailyRunDateKey } from './dailyRunProgress.mjs';
+import { createEmptyQuestState, normalizeQuestState, recordQuestEvent } from './knowledgeQuests.mjs';
 
 export const KNOWLEDGE_FARM_VERSION = 1;
 export const FARM_PLOT_COUNT = 6;
@@ -13,20 +14,27 @@ export const LESSON_SEED_REWARD = 2;
 export const CHEST_SEED_REWARD = 3;
 
 export const CROP_CATALOG = Object.freeze([
-  Object.freeze({ id: 'wallet-sprout', name: '지갑 새싹', emoji: '🌱', lessonId: 'day-1-wallet' }),
-  Object.freeze({ id: 'scan-herb', name: '탐색 허브', emoji: '🌿', lessonId: 'day-2-explorer' }),
-  Object.freeze({ id: 'shield-bush', name: '보안 덤불', emoji: '🛡️', lessonId: 'day-3-scam' }),
-  Object.freeze({ id: 'gas-bloom', name: '가스 꽃', emoji: '⛽', lessonId: 'day-4-gas' }),
-  Object.freeze({ id: 'stable-vine', name: '안정 덩굴', emoji: '🪙', lessonId: 'day-5-stablecoin' }),
-  Object.freeze({ id: 'quote-tree', name: '견적 나무', emoji: '🧭', lessonId: 'day-6-quote' }),
-  Object.freeze({ id: 'guide-orange', name: '가이드 오렌지', emoji: '🍊', lessonId: 'day-7-teach' }),
+  Object.freeze({ id: 'wallet-sprout', name: '지갑 새싹', lessonId: 'day-1-wallet' }),
+  Object.freeze({ id: 'scan-herb', name: '탐색 허브', lessonId: 'day-2-explorer' }),
+  Object.freeze({ id: 'shield-bush', name: '보안 덤불', lessonId: 'day-3-scam' }),
+  Object.freeze({ id: 'gas-bloom', name: '가스 꽃', lessonId: 'day-4-gas' }),
+  Object.freeze({ id: 'stable-vine', name: '안정 덩굴', lessonId: 'day-5-stablecoin' }),
+  Object.freeze({ id: 'quote-tree', name: '견적 나무', lessonId: 'day-6-quote' }),
+  Object.freeze({ id: 'guide-orange', name: '가이드 오렌지', lessonId: 'day-7-teach' }),
 ]);
 
 export const BUILDING_CATALOG = Object.freeze([
-  Object.freeze({ id: 'study-hut', name: '공부 오두막', emoji: '🏡', xpRequired: 40 }),
-  Object.freeze({ id: 'seed-well', name: '씨앗 우물', emoji: '⛲', xpRequired: 80 }),
-  Object.freeze({ id: 'village-hall', name: '마을 회관', emoji: '🏛️', xpRequired: 140 }),
+  Object.freeze({ id: 'library', name: '도서관', asset: 'building_library', xpRequired: 40 }),
+  Object.freeze({ id: 'greenhouse', name: '온실', asset: 'building_greenhouse', xpRequired: 80 }),
+  Object.freeze({ id: 'observatory', name: '천문대', asset: 'building_observatory', xpRequired: 120 }),
+  Object.freeze({ id: 'market', name: '시장', asset: 'building_market', xpRequired: 160 }),
 ]);
+
+const LEGACY_BUILDING_IDS = Object.freeze({
+  'study-hut': 'library',
+  'seed-well': 'greenhouse',
+  'village-hall': 'observatory',
+});
 
 const CROP_IDS = new Set(CROP_CATALOG.map((crop) => crop.id));
 const BUILDING_IDS = new Set(BUILDING_CATALOG.map((building) => building.id));
@@ -62,6 +70,7 @@ export function createEmptyFarmState(now = new Date()) {
     completedLessonIds: Object.freeze([]),
     claimedChestIds: Object.freeze([]),
     plots: Object.freeze(Array.from({ length: FARM_PLOT_COUNT }, (_, index) => emptyPlot(index))),
+    quests: createEmptyQuestState(now),
     updatedAt: now.toISOString(),
   });
 }
@@ -80,12 +89,13 @@ function normalizePlot(value, index) {
       plantedAt: typeof value.plantedAt === 'string' ? value.plantedAt : null,
     });
   }
-  if (kind === 'building' && BUILDING_IDS.has(value.buildingId)) {
+  const buildingId = LEGACY_BUILDING_IDS[value.buildingId] || value.buildingId;
+  if (kind === 'building' && BUILDING_IDS.has(buildingId)) {
     return Object.freeze({
       id: fallback.id,
       kind: 'building',
       cropId: null,
-      buildingId: value.buildingId,
+      buildingId,
       stage: 3,
       plantedAt: typeof value.plantedAt === 'string' ? value.plantedAt : null,
     });
@@ -126,6 +136,7 @@ export function normalizeFarmState(value, now = new Date()) {
     completedLessonIds: Object.freeze(completedLessonIds),
     claimedChestIds: Object.freeze(uniqueKnownIds(value.claimedChestIds, new Set(['chest-day-3', 'chest-day-7']))),
     plots: Object.freeze(plots),
+    quests: normalizeQuestState(value.quests, now),
     updatedAt: typeof value.updatedAt === 'string' ? value.updatedAt : now.toISOString(),
   });
 }
@@ -185,12 +196,12 @@ export function plantOnPlot(value, plotId, now = new Date()) {
     ok: true,
     reason: 'planted',
     crop,
-    state: Object.freeze({
+    state: recordQuestEvent(Object.freeze({
       ...state,
       seeds: state.seeds - PLANT_SEED_COST,
       plots: Object.freeze(plots),
       updatedAt: now.toISOString(),
-    }),
+    }), 'plant', now),
   });
 }
 
@@ -283,7 +294,7 @@ export function completeFarmLesson(value, lessonId, now = new Date()) {
     lesson,
     awardedXp: lesson.xp,
     awardedSeeds: LESSON_SEED_REWARD,
-    state: Object.freeze({
+    state: recordQuestEvent(recordQuestEvent(Object.freeze({
       ...state,
       seeds: state.seeds + LESSON_SEED_REWARD,
       xp: state.xp + lesson.xp,
@@ -292,7 +303,7 @@ export function completeFarmLesson(value, lessonId, now = new Date()) {
       completedLessonIds: Object.freeze([...state.completedLessonIds, lessonId]),
       plots: Object.freeze(plots),
       updatedAt: now.toISOString(),
-    }),
+    }), 'lesson', now), 'streak', now),
   });
 }
 
@@ -348,6 +359,18 @@ export function mergeFarmStates(localValue, remoteValue, now = new Date()) {
     completedLessonIds,
     claimedChestIds,
     lastLessonDate: [local.lastLessonDate, remote.lastLessonDate].filter(Boolean).sort().at(-1) || null,
+    quests: {
+      dateKey: newer.quests?.dateKey,
+      weekKey: newer.quests?.weekKey,
+      progress: {
+        ...(remote.quests?.progress || {}),
+        ...(local.quests?.progress || {}),
+      },
+      claimedIds: [...new Set([
+        ...(local.quests?.claimedIds || []),
+        ...(remote.quests?.claimedIds || []),
+      ])],
+    },
   }, now);
 }
 

@@ -25,6 +25,7 @@ import WeeklyOnchainBoss from '../screens/WeeklyOnchainBoss';
 import { WEEKLY_ONCHAIN_BOSS_W0_ENABLED } from '../data/weeklyOnchainBoss.mjs';
 import UniversityPath from '../screens/UniversityPath';
 import UniversityQuiz from '../screens/UniversityQuiz';
+import KnowledgeQuests from '../screens/KnowledgeQuests';
 import ExploreWebView from '../screens/ExploreWebView';
 import CommunityFeed from '../screens/CommunityFeed';
 import News from '../screens/News';
@@ -61,6 +62,7 @@ const AppNavigator = ({ navigationRef, onNavigationReady }) => {
                     ) : null}
                     <Stack.Screen name="UniversityPath" component={UniversityPath} options={{ headerShown: false, gestureEnabled: true }} />
                     <Stack.Screen name="UniversityQuiz" component={UniversityQuiz} options={{ headerShown: false, gestureEnabled: true }} />
+                    <Stack.Screen name="KnowledgeQuests" component={KnowledgeQuests} options={{ headerShown: false, gestureEnabled: true }} />
                     <Stack.Screen name="ExploreWebView" component={ExploreWebView} options={{ headerShown: false, gestureEnabled: true }} />
                     <Stack.Screen name="CommunityFeed" component={CommunityFeed} options={{ headerShown: false, gestureEnabled: true }} />
                     <Stack.Screen name="News" component={News} options={{ headerShown: false, gestureEnabled: true }} />
