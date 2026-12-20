@@ -1,5 +1,28 @@
 # EasyGo staging device QA
 
+## Knowledge Farm internal candidate — 2.0.3 (116) / versionCode 66 (2026-12-20)
+
+Status: source preparation only. No EAS job, Apple submission, Play upload, or
+installed binary is created by this change. Candidate branch:
+`cursor/knowledge-farm-phase1-b1bf`.
+
+iOS `buildNumber` moves 115 → 116 and Android `versionCode` moves 65 → 66 so
+the Knowledge Farm binary can be uploaded beside any earlier EasyGo internal
+builds. App version stays `2.0.3`. Bundle identifier stays
+`com.coineasy.coineasysocial`, Android package stays `com.coineasy.coineasy`,
+and URL scheme stays `coineasyapp`. Store icons remain
+`assets/app_icon_1024.png` and `assets/adaptive_icon_foreground.png`. The
+`testflight` profile still targets staging / preview and
+`testFlightInternalTestingOnly: true`. A new `internal` profile builds an
+Android Play Internal Testing AAB, and can also produce the Internal Only iOS
+IPA. `hooks/useStatusBarHeight.js` no longer contains TypeScript syntax that
+Metro cannot parse.
+
+See [`KNOWLEDGE_FARM_PHASE1.md`](./KNOWLEDGE_FARM_PHASE1.md) for the exact
+post-merge `eas build` commands and the Apple / Google / Expo credentials
+still required. This checklist does not authorize a store build or submission
+by itself.
+
 ## Build 115 preparation — Case Files quests (2026-09-09)
 
 Status: source preparation only. No Build 115 EAS job, Apple submission or

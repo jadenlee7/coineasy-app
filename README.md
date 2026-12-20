@@ -53,6 +53,12 @@ npm run test:preflight    # config-check unit tests
 npm run appstore:bundle-check -- <ios-bundle> # stop-ship legacy marker scan
 ```
 
+Internal TestFlight and Play Internal Testing commands live in
+[`docs/KNOWLEDGE_FARM_PHASE1.md`](./docs/KNOWLEDGE_FARM_PHASE1.md). After this
+branch is merged, Jaden can ship the phone-test binaries with
+`eas build --platform ios --profile testflight --auto-submit` and
+`eas build --platform android --profile internal --auto-submit`.
+
 Settings always shows `contact@coineasy.xyz` as the EasyGo support email and
 opens the public support page configured by `EXPO_PUBLIC_EASYGO_SUPPORT_URL`.
 Staging and production preflight reject missing, HTTP, local/private,

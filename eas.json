@@ -36,6 +36,22 @@
         "config": "testflight-internal-ios.yml"
       }
     },
+    "internal": {
+      "distribution": "store",
+      "channel": "preview",
+      "environment": "preview",
+      "node": "20.19.4",
+      "env": {
+        "EASYGO_DEPLOY_TARGET": "staging"
+      },
+      "android": {
+        "buildType": "app-bundle"
+      },
+      "ios": {
+        "image": "macos-sequoia-15.6-xcode-26.0",
+        "config": "testflight-internal-ios.yml"
+      }
+    },
     "production": {
       "channel": "production",
       "environment": "production",
@@ -58,6 +74,18 @@
         "appleId": "COINEASY_APPLE_ID",
         "ascAppId": "COINEASY_ASC_APP_ID",
         "appleTeamId": "COINEASY_APPLE_TEAM_ID"
+      }
+    },
+    "internal": {
+      "ios": {
+        "appleId": "COINEASY_APPLE_ID",
+        "ascAppId": "COINEASY_ASC_APP_ID",
+        "appleTeamId": "COINEASY_APPLE_TEAM_ID"
+      },
+      "android": {
+        "serviceAccountKeyPath": "./credentials/google-play-service-account.json",
+        "track": "internal",
+        "releaseStatus": "draft"
       }
     },
     "production": {
