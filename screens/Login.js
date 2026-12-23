@@ -107,11 +107,11 @@ export default function Login() {
       <View style={[styles.hero, compact && styles.heroCompact]}>
         <View style={styles.brandRow}>
           <FarmLogo
+            accessibilityLabel="CoinEasy"
             contentFit="contain"
-            source={require('../assets/adaptive_icon_foreground.png')}
-            style={{ height: 32, width: 32, marginRight: 8 }}
+            source={require('../assets/knowledge-farm/brand/coineasy-logo.png')}
+            style={{ height: 44, width: 196 }}
           />
-          <Text style={styles.brandName}>CoinEasy</Text>
         </View>
 
         <Text style={[styles.headline, compact && styles.headlineCompact]}>

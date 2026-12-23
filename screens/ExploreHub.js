@@ -3,10 +3,9 @@ import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-nati
 import { SafeAreaView } from 'react-native-safe-area-context';
 import * as Haptics from 'expo-haptics';
 
-import FarmImage from '../components/knowledgeFarm/FarmImage';
+import FarmIcon from '../components/knowledgeFarm/FarmIcon';
 import { COINEASY_BRAND } from '../utils/coineasyBrand.mjs';
 import { EXPLORE_DESTINATIONS } from '../utils/exploreDestinations.mjs';
-import { EXPLORE_ASSETS, KNOWLEDGE_FARM_ASSETS } from '../utils/knowledgeFarmAssets';
 import { describeInkGaslessStatus } from '../utils/inkGasless.mjs';
 
 export default function ExploreHub({ navigation }) {
@@ -36,7 +35,11 @@ export default function ExploreHub({ navigation }) {
             onPress={() => openDestination(destination)}
             style={styles.card}
           >
-            <FarmImage size={56} source={EXPLORE_ASSETS[destination.id]} />
+            <FarmIcon
+              backgroundColor={COINEASY_BRAND.creamDeep}
+              name={destination.icon}
+              size={24}
+            />
             <View style={styles.copy}>
               <Text style={styles.cardTitle}>{destination.title}</Text>
               <Text style={styles.cardSubtitle}>{destination.subtitle}</Text>
@@ -47,15 +50,15 @@ export default function ExploreHub({ navigation }) {
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>앱 안의 다른 공간</Text>
           <TouchableOpacity onPress={() => navigation.navigate('CommunityFeed')} style={styles.inline}>
-            <FarmImage size={36} source={KNOWLEDGE_FARM_ASSETS.building_market} />
+            <FarmIcon name="people-outline" size={22} />
             <Text style={styles.inlineText}>커뮤니티 피드</Text>
           </TouchableOpacity>
           <TouchableOpacity onPress={() => navigation.navigate('News')} style={styles.inline}>
-            <FarmImage size={36} source={KNOWLEDGE_FARM_ASSETS.building_observatory} />
+            <FarmIcon name="newspaper-outline" size={22} />
             <Text style={styles.inlineText}>뉴스</Text>
           </TouchableOpacity>
           <TouchableOpacity onPress={() => navigation.navigate('OrangeNavigation')} style={styles.inline}>
-            <FarmImage size={36} source={KNOWLEDGE_FARM_ASSETS.league_trophy_gold} />
+            <FarmIcon name="ribbon-outline" size={22} />
             <Text style={styles.inlineText}>Orange 기록</Text>
           </TouchableOpacity>
         </View>

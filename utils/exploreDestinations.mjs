@@ -10,6 +10,7 @@ export const EXPLORE_DESTINATIONS = Object.freeze([
     subtitle: '웹에서 이어서 배우는 Web3 강의',
     url: 'https://learn.coineasy.xyz/university/',
     emoji: '🎓',
+    icon: 'school-outline',
   }),
   Object.freeze({
     id: 'village',
@@ -17,6 +18,7 @@ export const EXPLORE_DESTINATIONS = Object.freeze([
     subtitle: '살아 있는 CoinEasy 마을 탐험',
     url: 'https://learn.coineasy.xyz/village.html',
     emoji: '🏘️',
+    icon: 'home-outline',
   }),
   Object.freeze({
     id: 'insights',
@@ -24,6 +26,7 @@ export const EXPLORE_DESTINATIONS = Object.freeze([
     subtitle: '시장과 프로젝트 인사이트',
     url: 'https://insights.coineasy.xyz/',
     emoji: '📰',
+    icon: 'newspaper-outline',
   }),
   Object.freeze({
     id: 'narrative-tv',
@@ -31,6 +34,7 @@ export const EXPLORE_DESTINATIONS = Object.freeze([
     subtitle: '이야기로 보는 Web3',
     url: 'https://learn.coineasy.xyz/narrative-tv/',
     emoji: '📺',
+    icon: 'tv-outline',
   }),
   Object.freeze({
     id: 'easytree',
@@ -38,6 +42,7 @@ export const EXPLORE_DESTINATIONS = Object.freeze([
     subtitle: '지식 나무로 개념 정리',
     url: 'https://learn.coineasy.xyz/easytree.html',
     emoji: '🌳',
+    icon: 'leaf-outline',
   }),
   Object.freeze({
     id: 'passport',
@@ -45,6 +50,7 @@ export const EXPLORE_DESTINATIONS = Object.freeze([
     subtitle: 'CoinEasy 패스포트',
     url: 'https://learn.coineasy.xyz/passport.html',
     emoji: '🛂',
+    icon: 'id-card-outline',
   }),
   Object.freeze({
     id: 'world',
@@ -52,6 +58,7 @@ export const EXPLORE_DESTINATIONS = Object.freeze([
     subtitle: 'CoinEasy 월드 맵',
     url: 'https://learn.coineasy.xyz/world',
     emoji: '🌍',
+    icon: 'globe-outline',
   }),
 ]);
 

@@ -57,9 +57,9 @@ test('farm screens wire 3D assets instead of placeholder emoji nodes', () => {
   assert.match(farm, /cropStageAsset/);
   assert.match(farm, /HarvestCelebration/);
   assert.match(farm, /HeartRow/);
-  assert.match(path, /pathNodeAsset/);
+  assert.match(path, /학습하기/);
   assert.match(quiz, /HarvestCelebration/);
-  assert.match(explore, /EXPLORE_ASSETS/);
+  assert.match(explore, /destination\.icon/);
   assert.match(quests, /QuestCard/);
   assert.match(quests, /HarvestCelebration/);
   assert.doesNotMatch(farm, /plotEmoji|hudEmoji|🔥|⭐|🌰|🍊/);

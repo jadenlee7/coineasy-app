@@ -1,18 +1,18 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 
-import FarmImage from './FarmImage';
-import { KNOWLEDGE_FARM_ASSETS } from '../../utils/knowledgeFarmAssets';
 import { COINEASY_BRAND } from '../../utils/coineasyBrand.mjs';
 
 export default function HeartRow({ hearts = 0, max = 5, size = 22 }) {
   return (
     <View accessibilityLabel={`${hearts} of ${max} hearts`} style={styles.row}>
       {Array.from({ length: max }, (_, index) => (
-        <FarmImage
+        <Ionicons
+          color={index < hearts ? COINEASY_BRAND.danger : '#D9CBBF'}
           key={`heart-${index}`}
+          name={index < hearts ? 'heart' : 'heart-outline'}
           size={size}
-          source={index < hearts ? KNOWLEDGE_FARM_ASSETS.heart_full : KNOWLEDGE_FARM_ASSETS.heart_empty}
         />
       ))}
       <Text style={styles.label}>{hearts}/{max}</Text>

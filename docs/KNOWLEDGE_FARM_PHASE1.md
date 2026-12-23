@@ -6,16 +6,18 @@ web systems.
 
 ## What ships in the app
 
-- Home is the living Knowledge Farm (`지식 농장`) with plots, growth stages,
-  mascot, and a HUD for Daily Streak, Knowledge XP, and Seeds.
-- Empty plots or **Plant / Build More** send the learner into a University quiz
-  when Seeds or XP are missing. Completing the quiz returns them to the farm.
-- Learn is a vertical path with locked, active, completed, and treasure-chest
-  nodes, plus hearts and streak.
+- Home is the living Knowledge Farm (`지식 농장`) with one hero farm scene and a
+  HUD for 연속, XP, and 씨앗.
+- Empty plots or **심기** send the learner into a University quiz when 씨앗 or
+  XP are missing. Completing the quiz returns them to the farm.
+- Learn is a vertical path with one active lesson card, completed checks, and
+  locked steps, plus hearts and 연속.
 - Explore opens CoinEasy University, 3D Social Village, Insights, Narrative TV,
   EasyTree, Passport, and World in an in-app WebView.
-- Knowledge XP and Seeds stay off-chain, non-purchasable, non-transferable, and
+- XP and 씨앗 stay off-chain, non-purchasable, non-transferable, and
   non-redeemable.
+- Crop, building, and node 3D stills stay in place until the 4-stage crop
+  review sheet is approved.
 
 ## Store submission prerequisites
 

@@ -79,6 +79,17 @@ test('university path exposes locked, active, completed, and chest nodes', () =>
   assert.equal(nextUniversityLesson(['day-1-wallet']).id, 'day-2-explorer');
 });
 
+test('day-3 chest stays active after the lesson unlocks the next day', () => {
+  const path = buildUniversityPath(
+    ['day-1-wallet', 'day-2-explorer', 'day-3-scam'],
+    [],
+  );
+  const chest = path.find((node) => node.id === 'chest-day-3');
+  const nextLesson = path.find((node) => node.id === 'day-4-gas');
+  assert.equal(chest.status, 'active');
+  assert.equal(nextLesson.status, 'active');
+});
+
 test('explore destinations stay on CoinEasy HTTPS hosts', () => {
   assert.equal(EXPLORE_DESTINATIONS.length, 7);
   assert.equal(isAllowedExploreUrl('https://learn.coineasy.xyz/university/'), true);
