@@ -62,7 +62,13 @@ export default function UniversityPath({ navigation }) {
           const featured = node.id === featuredId;
           const completed = node.status === 'completed';
           const locked = node.status === 'locked';
+          const claimableChest = node.type === 'chest' && node.status === 'active';
           const actionLabel = node.type === 'chest' ? '상자 열기' : '학습하기';
+          const stepLabel = completed
+            ? '완료'
+            : claimableChest
+              ? '상자 열기'
+              : '잠김';
 
           if (featured) {
             return (
@@ -95,25 +101,31 @@ export default function UniversityPath({ navigation }) {
 
           return (
             <TouchableOpacity
-              accessibilityLabel={`${node.title} ${node.status}`}
+              accessibilityLabel={`${node.title} ${stepLabel}`}
               accessibilityRole="button"
-              activeOpacity={completed ? 0.85 : 1}
+              activeOpacity={locked ? 1 : 0.85}
               disabled={locked}
               key={node.id}
               onPress={() => onNodePress(node)}
               style={[styles.stepRow, locked && styles.lockedRow]}
             >
-              <View style={[styles.stepIcon, completed ? styles.stepIconDone : styles.stepIconLocked]}>
+              <View style={[
+                styles.stepIcon,
+                completed ? styles.stepIconDone : claimableChest ? styles.stepIconReady : styles.stepIconLocked,
+              ]}
+              >
                 <Ionicons
-                  color={completed ? COINEASY_BRAND.success : '#B7ADA4'}
-                  name={completed ? 'checkmark' : 'lock-closed'}
-                  size={completed ? 16 : 14}
+                  color={completed ? COINEASY_BRAND.success : claimableChest ? COINEASY_BRAND.primary : '#B7ADA4'}
+                  name={completed ? 'checkmark' : claimableChest ? 'gift-outline' : 'lock-closed'}
+                  size={completed || claimableChest ? 16 : 14}
                 />
               </View>
               <View style={styles.stepCopy}>
-                <Text style={[styles.stepTitle, locked && styles.lockedText]}>{node.title}</Text>
-                <Text style={[styles.stepMeta, locked && styles.lockedText]}>
-                  {completed ? '완료' : '잠김'} · {nodeMeta(node)}
+                <Text style={[styles.stepTitle, locked && styles.lockedText, claimableChest && styles.readyText]}>
+                  {node.title}
+                </Text>
+                <Text style={[styles.stepMeta, locked && styles.lockedText, claimableChest && styles.readyText]}>
+                  {stepLabel} · {nodeMeta(node)}
                 </Text>
               </View>
             </TouchableOpacity>
@@ -182,11 +194,13 @@ const styles = StyleSheet.create({
     width: 28,
   },
   stepIconDone: { backgroundColor: '#E5F6EC' },
+  stepIconReady: { backgroundColor: '#FFE8D4' },
   stepIconLocked: { backgroundColor: '#EFE8E1' },
   stepCopy: { flex: 1 },
   stepTitle: { color: '#8A8178', fontFamily: 'GmarketBold', fontSize: 14 },
   stepMeta: { color: '#A3988E', fontFamily: 'GmarketMedium', fontSize: 12, marginTop: 2 },
   lockedText: { color: '#B7ADA4' },
+  readyText: { color: COINEASY_BRAND.ink },
   dailyRun: {
     alignItems: 'center',
     backgroundColor: 'transparent',

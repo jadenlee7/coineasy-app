@@ -125,5 +125,9 @@ test('university path highlights only the active lesson card', () => {
   assert.match(path, /학습하기/);
   assert.match(path, /lockedRow/);
   assert.match(path, /checkmark/);
+  assert.match(path, /claimableChest/);
+  assert.match(path, /gift-outline/);
+  assert.match(path, /상자 열기/);
   assert.doesNotMatch(path, /pathNodeAsset/);
+  assert.doesNotMatch(path, /\{completed \? '완료' : '잠김'\}/);
 });
