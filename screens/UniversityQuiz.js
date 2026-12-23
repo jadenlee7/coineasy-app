@@ -80,7 +80,6 @@ export default function UniversityQuiz({ navigation, route }) {
         {done ? (
           <View style={styles.celebration}>
             <HarvestCelebration size={180} />
-            <FarmImage size={64} source={KNOWLEDGE_FARM_ASSETS.crop_stage_2_sprout} />
           </View>
         ) : (
           <FarmImage size={88} source={KNOWLEDGE_FARM_ASSETS.node_active} />

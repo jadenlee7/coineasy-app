@@ -19,12 +19,13 @@ export const COINEASY_BRAND = Object.freeze({
 });
 
 export const KNOWLEDGE_REWARD_POLICY = Object.freeze({
-  xpName: 'Knowledge XP',
-  seedsName: 'Seeds',
+  xpName: 'XP',
+  seedsName: '씨앗',
+  streakName: '연속',
   offChain: true,
   purchasable: false,
   transferable: false,
   redeemable: false,
   summary:
-    '학습용 점수입니다. Knowledge XP와 Seeds는 사거나 보내거나 바꿀 수 없어요.',
+    '학습용 점수입니다. XP와 씨앗은 사거나 보내거나 바꿀 수 없어요.',
 });

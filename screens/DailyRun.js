@@ -430,17 +430,17 @@ function RewardStage({ guestMode, lesson, onClose, onPractice, progress, onShare
       <View style={styles.rewardGrid}>
         <View style={styles.rewardStat}>
           <Text style={styles.rewardStatValue}>{guestMode ? '완료' : `+${lesson.xp}`}</Text>
-          <Text style={styles.rewardStatLabel}>{guestMode ? '30초 맛보기' : 'Knowledge XP'}</Text>
+          <Text style={styles.rewardStatLabel}>{guestMode ? '30초 맛보기' : 'XP'}</Text>
         </View>
         <View style={styles.rewardStat}>
           <Text style={styles.rewardStatValue}>{guestMode ? '1' : progress.streak}</Text>
-          <Text style={styles.rewardStatLabel}>Day streak</Text>
+          <Text style={styles.rewardStatLabel}>연속</Text>
         </View>
       </View>
       <Text style={styles.localRewardNote}>
         {guestMode
           ? '맛보기는 XP나 Orange를 지급하거나 저장하지 않습니다.'
-          : 'Knowledge XP는 구매·전송·현금화되지 않는 학습 진행 기록입니다.'}
+          : 'XP는 구매·전송·현금화되지 않는 학습 진행 기록입니다.'}
       </Text>
       <PrimaryButton
         label={guestMode ? '로그인하고 7일 여정 시작' : '홈으로 돌아가기'}

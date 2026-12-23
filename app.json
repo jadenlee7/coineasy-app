@@ -9,7 +9,7 @@
     "icon": "./assets/app_icon_1024.png",
     "userInterfaceStyle": "light",
     "splash": {
-      "image": "./assets/splash_easygo.png",
+      "image": "./assets/splash_coineasy.png",
       "resizeMode": "cover",
       "backgroundColor": "#FFF8F0"
     },

@@ -18,6 +18,8 @@ export const KNOWLEDGE_FARM_ASSETS = Object.freeze({
   building_market: require('../assets/knowledge-farm/building_market.png'),
   app_icon_1024: require('../assets/knowledge-farm/app_icon_1024.png'),
   adaptive_icon_foreground: require('../assets/knowledge-farm/adaptive_icon_foreground.png'),
+  coineasy_logo: require('../assets/knowledge-farm/brand/coineasy-logo.png'),
+  coineasy_symbol: require('../assets/knowledge-farm/brand/coineasy-symbol.png'),
   celebration_harvest_webp: require('../assets/knowledge-farm/celebration_harvest.webp'),
   celebration_harvest_sprite: require('../assets/knowledge-farm/celebration_harvest_sprite_8x6.png'),
   celebration_harvest_mp4: require('../assets/knowledge-farm/celebration_harvest.mp4'),

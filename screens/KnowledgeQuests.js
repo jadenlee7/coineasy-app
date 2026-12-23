@@ -34,7 +34,7 @@ export default function KnowledgeQuests({ navigation }) {
           {readyCount > 0 ? `받을 보상이 ${readyCount}개 있어요.` : '작은 목표를 하나씩 채워 보세요.'}
         </Text>
         <View style={styles.summary}>
-          <Text style={styles.summaryText}>Seeds {farm.seeds}</Text>
+          <Text style={styles.summaryText}>씨앗 {farm.seeds}</Text>
           <Text style={styles.summaryText}>XP {farm.xp}</Text>
           <Text style={styles.summaryText}>연속 {farm.streak}일</Text>
         </View>
