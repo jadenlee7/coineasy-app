@@ -35,7 +35,7 @@ import {
 import { nextUniversityLesson } from '../utils/universityPath.mjs';
 import { describeInkGaslessStatus } from '../utils/inkGasless.mjs';
 
-const STAGE_LABEL = ['씨앗', '새싹', '꽃', '수확'];
+const STAGE_LABEL = ['씨앗', '새싹', '작은 나무', '수확'];
 
 function cropMeta(cropId) {
   return CROP_CATALOG.find((crop) => crop.id === cropId) || CROP_CATALOG[0];
