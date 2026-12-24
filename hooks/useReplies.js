@@ -1,6 +1,6 @@
 // hooks/useReplies.js
 //
-// Replacement for Orbis-based reply (comment) fetching/creation.
+// Replacement for legacy reply (comment) fetching/creation.
 // Replies are Post rows with parentPostId in the EasyGo backend.
 // See docs/MIGRATION_NOTES.md.
 

@@ -38,6 +38,7 @@ import {
   getDailyRunState,
   hasDailyRunDateChanged,
 } from '../utils/dailyRunProgress.mjs';
+import useKnowledgeFarm from '../hooks/useKnowledgeFarm';
 
 const BRAND = Object.freeze({
   background: '#FFF8F0',
@@ -429,17 +430,17 @@ function RewardStage({ guestMode, lesson, onClose, onPractice, progress, onShare
       <View style={styles.rewardGrid}>
         <View style={styles.rewardStat}>
           <Text style={styles.rewardStatValue}>{guestMode ? '완료' : `+${lesson.xp}`}</Text>
-          <Text style={styles.rewardStatLabel}>{guestMode ? '30초 맛보기' : 'Knowledge XP'}</Text>
+          <Text style={styles.rewardStatLabel}>{guestMode ? '30초 맛보기' : 'XP'}</Text>
         </View>
         <View style={styles.rewardStat}>
           <Text style={styles.rewardStatValue}>{guestMode ? '1' : progress.streak}</Text>
-          <Text style={styles.rewardStatLabel}>Day streak</Text>
+          <Text style={styles.rewardStatLabel}>연속</Text>
         </View>
       </View>
       <Text style={styles.localRewardNote}>
         {guestMode
           ? '맛보기는 XP나 Orange를 지급하거나 저장하지 않습니다.'
-          : 'Knowledge XP는 구매·전송·현금화되지 않는 학습 진행 기록입니다.'}
+          : 'XP는 구매·전송·현금화되지 않는 학습 진행 기록입니다.'}
       </Text>
       <PrimaryButton
         label={guestMode ? '로그인하고 7일 여정 시작' : '홈으로 돌아가기'}
@@ -501,6 +502,7 @@ function DailyRunExperience({ guestMode = false, navigation, onGuestClose }) {
     saveDailyRunProgress,
     status: storageStatus,
   } = useDeviceAccountData();
+  const { completeLesson } = useKnowledgeFarm();
   const { lease, isCurrentLease } = useDeviceAccountOperationLease();
   const [dateKey, setDateKey] = useState(() => dailyRunDateKey());
   const summary = useMemo(
@@ -587,6 +589,7 @@ function DailyRunExperience({ guestMode = false, navigation, onGuestClose }) {
         Alert.alert('진행을 저장하지 못했어요', '계정이나 저장소 상태를 확인한 뒤 다시 시도해 주세요.');
         return;
       }
+      await completeLesson(lesson.id);
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
       setStageIndex(STAGES.length - 1);
     } finally {
@@ -601,6 +604,7 @@ function DailyRunExperience({ guestMode = false, navigation, onGuestClose }) {
     lease,
     lesson?.id,
     refreshCalendarDate,
+    completeLesson,
     saveDailyRunProgress,
     saving,
   ]);

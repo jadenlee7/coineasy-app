@@ -22,14 +22,14 @@ import { usePrivy, useLoginWithOAuth } from '@privy-io/expo';
 
 import AppleIcon from '../assets/easygo/apple.svg';
 import GoogleIcon from '../assets/easygo/google.svg';
-import LogoArrow from '../assets/easygo/logo-arrow.svg';
+import { Image as FarmLogo } from 'expo-image';
 import { EASYGO_LEGAL_DOCUMENTS } from '../utils/legalDocuments.mjs';
 import { getOAuthLoginErrorMessage } from '../utils/oauthLoginError.mjs';
 import { DailyRunGuestSample } from './DailyRun';
 
 const BRAND = {
   background: '#FFF8F0',
-  orange: '#FF6813',
+  orange: '#FF6A00',
   sheet: '#FFFEFC',
 };
 
@@ -106,8 +106,12 @@ export default function Login() {
     <SafeAreaView edges={['top']} style={styles.screen}>
       <View style={[styles.hero, compact && styles.heroCompact]}>
         <View style={styles.brandRow}>
-          <Text style={styles.brandName}>EasyGo</Text>
-          <LogoArrow height={30} style={styles.logoArrow} width={33} />
+          <FarmLogo
+            accessibilityLabel="CoinEasy"
+            contentFit="contain"
+            source={require('../assets/knowledge-farm/brand/coineasy-logo.png')}
+            style={{ height: 44, width: 196 }}
+          />
         </View>
 
         <Text style={[styles.headline, compact && styles.headlineCompact]}>
@@ -208,7 +212,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
   },
   brandName: {
-    color: BRAND.orange,
+    color: '#1A1714',
     fontFamily: 'GmarketBold',
     fontSize: 50,
     letterSpacing: -2.5,

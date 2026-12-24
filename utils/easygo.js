@@ -3,7 +3,7 @@
 // Phase 1 = Base (Path C decision). EasyChain preserved as Phase 2 option.
 // See EASYGO_BUILD_PLAN.md §3.0 (Path C) and §12 for context.
 
-export const APP_NAME = 'EasyGo';
+export const APP_NAME = 'CoinEasy';
 export const CHAIN_NAME = 'EasyChain'; // brand narrative; Phase 1 actual chain is Base
 export const POINT_NAME = 'Orange';    // 🍊 hype-purpose point system (NOT a token in Phase 1)
 
@@ -37,7 +37,7 @@ export const FEATURES = {
 export const BRAND = {
   slogan: 'MAKE IT TRUTH',
   tagline: 'GO EASY',
-  primaryColor: '#FF7A1A', // Orange
+  primaryColor: '#FF6A00',
   timezone: 'Asia/Seoul',  // KST per EasyGo Figma spec
 };
 

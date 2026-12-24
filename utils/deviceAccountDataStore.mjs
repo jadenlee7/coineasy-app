@@ -5,6 +5,7 @@ export const DEVICE_ACCOUNT_DATA_SLOT = Object.freeze({
   blockedAccounts: 'blocked-accounts',
   courseProgress: 'course-progress',
   dailyRunProgress: 'daily-run-progress',
+  knowledgeFarmState: 'knowledge-farm-state',
   expoPushToken: 'expo-push-token',
   hiddenPosts: 'hidden-posts',
   mutedAccounts: 'muted-accounts',

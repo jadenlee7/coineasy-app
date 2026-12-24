@@ -10,7 +10,7 @@ export default function useStatusBarHeight() {
 
     const emitter = new NativeEventEmitter(StatusBarManager);
 
-    StatusBarManager.getHeight(({ height }: { height: number }) => {
+    StatusBarManager.getHeight(({ height }) => {
       setValue(height);
     });
     const listener = emitter.addListener("statusBarFrameWillChange", (data) =>

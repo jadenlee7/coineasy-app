@@ -32,7 +32,7 @@ export default function ConversationScreen({ navigation }) {
           Private messaging is being rebuilt
         </Text>
         <Text style={{ color: '#64748B', fontSize: 13, lineHeight: 20, textAlign: 'center', marginTop: 10 }}>
-          The old inbox depended on Orbis encryption and storage. EasyGo will enable messages again after its own encrypted messaging backend and moderation controls are ready.
+          CoinEasy will enable messages again after its own encrypted messaging backend and moderation controls are ready.
         </Text>
         <TouchableOpacity
           onPress={() => { Haptics.selectionAsync(); navigation.navigate('Search'); }}

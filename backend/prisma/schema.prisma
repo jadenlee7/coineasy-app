@@ -85,6 +85,9 @@ model User {
   // Expo delivery addresses are account-owned and disappear with the user.
   // A globally unique token can belong to only one account at a time.
   expoPushTokens ExpoPushToken[]
+
+  knowledgeFarm KnowledgeFarmState?
+  inkGaslessIntents InkGaslessIntent[]
 }
 
 model ExpoPushToken {
@@ -512,6 +515,33 @@ enum CampaignStatus {
   PAUSED
   COMPLETED
   ARCHIVED
+}
+
+model KnowledgeFarmState {
+  userId    String   @id
+  state     Json
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+enum InkGaslessIntentKind {
+  CHECK_IN
+  SOULBOUND_BADGE
+}
+
+model InkGaslessIntent {
+  id        String               @id @default(cuid())
+  userId    String
+  kind      InkGaslessIntentKind
+  status    String               @db.VarChar(64)
+  payload   Json
+  createdAt DateTime             @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
 }
 
 model UserConsent {

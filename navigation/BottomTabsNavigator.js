@@ -3,57 +3,41 @@ import { View } from 'react-native';
 
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import Home from '../screens/Home';
-import Categories from '../screens/Categories';
-import News from "../screens/News";
+import UniversityPath from '../screens/UniversityPath';
+import ExploreHub from '../screens/ExploreHub';
 import Profile from '../screens/Profile';
 import * as Haptics from 'expo-haptics';
 
-import { NavHomeIcon, NavCategoriesIcon, NavChartIcon, NavProfileIcon, NavSearchIcon, NavCourseIcon, NavOrangeIcon, NewsIcon } from "../components/Icons";
-import Search from '../screens/Search';
+import { NavHomeIcon, NavProfileIcon, NavSearchIcon, NavCourseIcon } from "../components/Icons";
 import { GlobalContext } from '../contexts/GlobalContext';
 import NewFeatureModal from '../components/modals/NewFeatureModal';
-import Trophies from '../screens/Trophies';
-// import OrangeReward from '../screens/Navigation/OrangeReward';
-import OrangeNavigation from '../screens/Navigation/OrangeNavigation';
+import { COINEASY_BRAND } from '../utils/coineasyBrand.mjs';
 
 const Tab = createBottomTabNavigator();
 
-const BottomTabsNavigator = ({ navigation, route }) => {
+const BottomTabsNavigator = () => {
     const { newFeatureVis } = useContext(GlobalContext);
 
     const showIcons = (title) => {
         return (
-            { 
+            {
                 tabBarLabel: '',
-                tabBarIcon: ({ focused, color, size }) => (
-                    title == 'home' ? 
-                        <View style={{marginTop: '20%',marginLeft: 35,width: 60,alignItems: 'center',}}>
-                            <NavHomeIcon color={focused ? "#FF6E31" : "#959595" } /> 
+                tabBarIcon: ({ focused }) => (
+                    title == 'home' ?
+                        <View style={{marginTop: '20%', width: 60, alignItems: 'center'}}>
+                            <NavHomeIcon color={focused ? COINEASY_BRAND.primary : "#959595" } />
                         </View>
-                    : title == 'cat' ? 
-                        <View style={{marginTop: '20%',marginLeft: 20,width: 60,alignItems: 'center',}}>
-                            {/* <NavCategoriesIcon color={focused ? "#FF6E31" : "#959595" }/>  */}
-                            <NavCourseIcon color={focused ? "#FF6E31" : "#959595" }/> 
+                    : title == 'learn' ?
+                        <View style={{marginTop: '20%', width: 60, alignItems: 'center'}}>
+                            <NavCourseIcon color={focused ? COINEASY_BRAND.primary : "#959595" }/>
                         </View>
-                    : title == 'trophies' ? 
-                        <View style={{marginTop: '20%',marginLeft: 20,width: 60,alignItems: 'center',}}>
-                            <NavCourseIcon color={focused ? "#FF6E31" : "#959595" }/> 
+                    : title == 'explore' ?
+                        <View style={{marginTop: '20%', width: 60, alignItems: 'center'}}>
+                            <NavSearchIcon color={focused ? COINEASY_BRAND.primary : "#959595" }/>
                         </View>
-                    : title == 'news' ? 
-                        <View style={{marginTop: '20%',width: 60,alignItems: 'center',}}>
-                            <NewsIcon color={focused ? "#FF6E31" : "#959595" }/> 
-                        </View>
-                    : title == 'search' ? 
-                        <View style={{marginTop: '20%',marginRight: 20,width: 60,alignItems: 'center',}}>
-                            <NavSearchIcon color={focused ? "#FF6E31" : "#959595" }/> 
-                        </View>
-                    : title == 'orange' ? 
-                        <View style={{marginTop: '20%',marginRight: 20,width: 60,alignItems: 'center',}}>
-                            <NavOrangeIcon color={focused ? "#FF6E31" : "#959595" }/> 
-                        </View>
-                    : 
-                        <View style={{marginTop: '20%',marginRight: 35,width: 60,alignItems: 'center',}}>
-                            <NavProfileIcon color={focused ? "#FF6E31" : "#959595" }/>
+                    :
+                        <View style={{marginTop: '20%', width: 60, alignItems: 'center'}}>
+                            <NavProfileIcon color={focused ? COINEASY_BRAND.primary : "#959595" }/>
                         </View>
                 ),
                 tabBarStyle: {
@@ -62,62 +46,47 @@ const BottomTabsNavigator = ({ navigation, route }) => {
                     elevation: 0,
                     shadowOffset: { width: 0, height: 0 },
                     shadowOpacity: 0,
+                    backgroundColor: COINEASY_BRAND.surface,
                 },
-                tabBarActiveTintColor: "#FF6E31",
+                tabBarActiveTintColor: COINEASY_BRAND.primary,
                 tabBarInactiveTintColor: "#959595",
                 lazy: false
             }
         )
     }
-    
 
     return (
         <>
             <Tab.Navigator screenOptions={{ headerShown: false, tabBarHideOnKeyboard: true }} style={{minHeight: 150}}>
                 <Tab.Screen name="Home" component={Home} options={showIcons('home')}
                     listeners={{
-                        tabPress: (e) => {
+                        tabPress: () => {
                             Haptics.selectionAsync();
                         },
                     }}
                 />
-                <Tab.Screen name="Trophies" component={Trophies} options={showIcons('trophies')}
+                <Tab.Screen name="Learn" component={UniversityPath} options={showIcons('learn')}
                     listeners={{
-                        tabPress: (e) => {
+                        tabPress: () => {
                             Haptics.selectionAsync();
                         },
-                    }}                
+                    }}
                 />
-                {/* <Tab.Screen name="Categories" component={Categories} options={showIcons('cat')}
+                <Tab.Screen name="Explore" component={ExploreHub} options={showIcons('explore')}
                     listeners={{
-                        tabPress: (e) => {
+                        tabPress: () => {
                             Haptics.selectionAsync();
                         },
-                    }}                
-                /> */}
-                <Tab.Screen name="News" component={News} options={showIcons('news')}
-                    listeners={{
-                        tabPress: (e) => {
-                            Haptics.selectionAsync();
-                        },
-                    }}                
-                />
-                <Tab.Screen name="Orange" component={OrangeNavigation} options={showIcons('orange')}
-                    listeners={{
-                        tabPress: (e) => {
-                            Haptics.selectionAsync();
-                        },
-                    }}                
+                    }}
                 />
                 <Tab.Screen name="Profile" component={Profile} options={showIcons('profile')}
                     listeners={{
-                        tabPress: (e) => {
+                        tabPress: () => {
                             Haptics.selectionAsync();
                         },
-                    }}                
+                    }}
                 />
             </Tab.Navigator>
-
 
             {newFeatureVis && (
                 <View style={{

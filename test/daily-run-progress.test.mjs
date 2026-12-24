@@ -217,7 +217,7 @@ test('an open Run detects a local midnight boundary before completion', () => {
 
 test('the Home Daily Run card does not receive duplicate Dynamic Island spacing', () => {
   const homeSource = readFileSync(
-    new URL('../screens/Home.js', import.meta.url),
+    new URL('../screens/CommunityFeed.js', import.meta.url),
     'utf8',
   );
   const feedSource = readFileSync(

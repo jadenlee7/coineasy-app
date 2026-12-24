@@ -1,6 +1,6 @@
 // hooks/usePosts.js
 //
-// Replacement for Orbis-based post fetching/creation.
+// Replacement for legacy post fetching/creation.
 // Owns EasyGo REST pagination and maps backend rows into the presentation
 // shape consumed by the existing Post component.
 //

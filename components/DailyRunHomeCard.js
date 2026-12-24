@@ -34,7 +34,7 @@ export default function DailyRunHomeCard({ onPress }) {
   const subtitle = state.status === 'journey-complete'
     ? `${state.progress.totalXp} XP · 배운 내용을 다시 확인해 보세요.`
     : state.status === 'complete-today'
-      ? `${state.progress.streak}일 스트릭 · 내일 새 Run이 열려요.`
+      ? `${state.progress.streak}일 연속 · 내일 새 Run이 열려요.`
       : '밈 → 20초 학습 → 퀴즈 → 안전한 실전';
 
   return (

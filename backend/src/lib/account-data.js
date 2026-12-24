@@ -51,6 +51,21 @@ const userDataSelect = {
       lastSeenAt: true,
     },
   },
+  knowledgeFarm: {
+    select: {
+      state: true,
+      createdAt: true,
+      updatedAt: true,
+    },
+  },
+  inkGaslessIntents: {
+    orderBy: [{ createdAt: 'asc' }, { id: 'asc' }],
+    select: {
+      kind: true,
+      status: true,
+      createdAt: true,
+    },
+  },
   consent: true,
   consentAudits: { orderBy: [{ createdAt: 'asc' }, { id: 'asc' }] },
   ledger: { orderBy: [{ createdAt: 'asc' }, { id: 'asc' }] },
