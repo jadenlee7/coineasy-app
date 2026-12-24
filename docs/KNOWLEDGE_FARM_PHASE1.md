@@ -46,8 +46,8 @@ and `extra.eas.projectId` is `2297c440-2ab1-46d8-8c60-29e74977ed9f`. This
 repository still does not contain Apple, Google, or Expo login secrets. EAS
 CLI in this environment is not logged in.
 
-Knowledge Farm internal candidates use app version `2.0.3`, iOS build `116`,
-and Android `versionCode` `66`. iOS stays on bundle identifier
+Knowledge Farm internal candidates use app version `2.0.3`, iOS build `117`,
+and Android `versionCode` `67`. iOS stays on bundle identifier
 `com.coineasy.coineasysocial`. Android stays on package
 `com.coineasy.coineasy`. Store icons are `assets/app_icon_1024.png` and
 `assets/adaptive_icon_foreground.png`.
