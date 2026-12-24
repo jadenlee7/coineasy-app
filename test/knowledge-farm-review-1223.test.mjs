@@ -88,6 +88,7 @@ test('small Knowledge Farm icons use shadow-free vector glyphs', () => {
 test('farm home keeps one hero scene and one primary plant action', () => {
   const farm = read('../screens/KnowledgeFarmHome.js');
   assert.match(farm, /islandWrap/);
+  assert.match(farm, /STAGE_LABEL = \['씨앗', '새싹', '작은 나무', '수확'\]/);
   assert.match(farm, />심기</);
   assert.match(farm, />건물 짓기</);
   assert.doesNotMatch(farm, /심거나 더 짓기/);

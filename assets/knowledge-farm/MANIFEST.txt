@@ -1,4 +1,11 @@
 CoinEasy Knowledge Farm ("지식 농장") matte-clay 3D assets
+2026-12-24 update (Figma Brand Guidebook A6 "제작 방식" & Seungmin review):
+- Crop 4 stages replaced with 2D-generated smooth 3D clay transparent PNG/WebP slices from the approved 4-stage sheet (no Blender 3D modeling).
+- Stage 3 label renamed from "꽃봉오리" (Bloom) to "작은 나무" (Young Tree); file key `crop_stage_3_bloom` retained for code compatibility.
+- Buildings (`building_library`, `building_greenhouse`, `building_observatory`, `building_market`) replaced with 2D-generated smooth 3D clay transparent PNG/WebP assets (no pedestal discs, no baked gray square shadows).
+- Flat original CoinEasy logo and 24px shadow-free vector icons remain unchanged per 2026-12-23 review.
+
+Legacy archive note (2026-12-19, superseded for crops & buildings by 2026-12-24 2D clay PNGs):
 Rendered with Blender 4.3.2, Cycles on NVIDIA L4 (GCP g2-standard-4, asia-northeast3-a, coiniseasy project gen-lang-client-0522776334).
 Palette: #FF6A00 main, #FF8A1F accent, #FFF8F0 cream. No #F7931A. No baked text.
 
