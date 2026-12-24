@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
-test('Build 116 TestFlight path is Apple Internal Only', () => {
+test('Build 117 TestFlight path is Apple Internal Only', () => {
   const app = JSON.parse(
     readFileSync(new URL('../app.json', import.meta.url), 'utf8'),
   );
@@ -19,8 +19,8 @@ test('Build 116 TestFlight path is Apple Internal Only', () => {
   );
 
   assert.equal(app.expo.version, '2.0.3');
-  assert.equal(app.expo.ios.buildNumber, '116');
-  assert.equal(app.expo.android.versionCode, 66);
+  assert.equal(app.expo.ios.buildNumber, '117');
+  assert.equal(app.expo.android.versionCode, 67);
   assert.equal(app.expo.ios.bundleIdentifier, 'com.coineasy.coineasysocial');
   assert.equal(app.expo.android.package, 'com.coineasy.coineasy');
   assert.equal(app.expo.icon, './assets/app_icon_1024.png');
