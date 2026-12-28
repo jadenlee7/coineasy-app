@@ -1,4 +1,7 @@
 CoinEasy Knowledge Farm ("지식 농장") matte-clay 3D assets
+2026-12-28 update (Seungmin review, Higgsfield Muse 2.0):
+- Buildings (`building_library`, `building_greenhouse`, `building_observatory`, `building_market`) replaced with updated Muse 2.0 transparent PNG/WebP stills. File keys, 768x768 RGBA size, and webp/ copies are unchanged.
+
 2026-12-24 update (Figma Brand Guidebook A6 "제작 방식" & Seungmin review):
 - Crop 4 stages replaced with 2D-generated smooth 3D clay transparent PNG/WebP slices from the approved 4-stage sheet (no Blender 3D modeling).
 - Stage 3 label renamed from "꽃봉오리" (Bloom) to "작은 나무" (Young Tree); file key `crop_stage_3_bloom` retained for code compatibility.
