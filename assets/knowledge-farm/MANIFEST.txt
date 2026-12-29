@@ -1,4 +1,8 @@
 CoinEasy Knowledge Farm ("지식 농장") matte-clay 3D assets
+2026-12-29 update (Seungmin review):
+- Buildings (`building_library`, `building_greenhouse`, `building_observatory`, `building_market`): contact shadow attached to the base; library windows filled with warm light. File keys, 768x768 RGBA size, and webp/ copies are unchanged.
+- Crop stages (`crop_stage_1_seed`, `crop_stage_2_sprout`, `crop_stage_3_bloom`, `crop_stage_4_harvest_orange`): cream background residue removed beside the soil and between branches. File keys, 640x640 RGBA size, and webp/ copies are unchanged.
+
 2026-12-28 update (Seungmin review, Higgsfield Muse 2.0):
 - Buildings (`building_library`, `building_greenhouse`, `building_observatory`, `building_market`) replaced with updated Muse 2.0 transparent PNG/WebP stills. File keys, 768x768 RGBA size, and webp/ copies are unchanged.
 
